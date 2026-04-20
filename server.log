@@ -1,0 +1,129 @@
+INFO:     Will watch for changes in these directories: ['/home/alexw/job-scraper']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [162863] using StatReload
+INFO:     Started server process [162865]
+INFO:     Waiting for application startup.
+2026-04-20 11:19:27,383 INFO app.db: Database initialized at job_scraper.db with WAL mode
+2026-04-20 11:19:27,383 INFO app.main: App started
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60064 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60064 - "POST /search HTTP/1.1" 200 OK
+2026-04-20 11:21:36,334 INFO app.scrapers.chain: [194fd6ec] Starting scrape for 'stripe'
+2026-04-20 11:21:36,370 INFO app.scrapers.chain: [194fd6ec] Phase 0: Discovery
+2026-04-20 11:21:36,370 INFO app.scrapers.discovery: Discovery tier 1: found 'stripe' in local mappings
+2026-04-20 11:21:36,370 INFO app.scrapers.chain: [194fd6ec] Discovery result: domain=stripe.com, ats=greenhouse, careers=https://stripe.com/jobs
+2026-04-20 11:21:36,370 INFO app.scrapers.chain: [194fd6ec] Phase 1: Parallel sweep
+2026-04-20 11:21:36,561 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:36,562 INFO app.scrapers.base: [194fd6ec] ashby: 0 results for 'stripe' (attempt 1)
+2026-04-20 11:21:36,659 INFO httpx: HTTP Request: GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true "HTTP/1.1 200 OK"
+2026-04-20 11:21:37,425 INFO app.scrapers.base: [194fd6ec] greenhouse: 500 results for 'stripe' (attempt 1)
+2026-04-20 11:21:37,426 INFO httpx: HTTP Request: GET https://api.lever.co/v0/postings/stripe "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:37,426 INFO httpx: HTTP Request: GET https://api.search.brave.com/res/v1/web/search?q=%22stripe%22+jobs+site%3Astripe.com&count=10 "HTTP/1.1 200 OK"
+2026-04-20 11:21:37,427 INFO app.scrapers.lever: Lever returned 404 for 'stripe'
+2026-04-20 11:21:37,427 INFO app.scrapers.base: [194fd6ec] lever: 0 results for 'stripe' (attempt 1)
+2026-04-20 11:21:37,428 INFO app.scrapers.base: [194fd6ec] aggregator: 10 results for 'stripe' (attempt 1)
+2026-04-20 11:21:37,428 INFO app.scrapers.chain: [194fd6ec] Phase 1: 510 results (510 after dedup)
+2026-04-20 11:21:37,490 INFO app.cache: Cached 510 jobs for 'stripe'
+INFO:     127.0.0.1:60064 - "GET /scrape/728a83dcbc23/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60064 - "POST /search HTTP/1.1" 200 OK
+2026-04-20 11:21:43,237 INFO app.scrapers.chain: [54d653fc] Starting scrape for 'deloitte'
+2026-04-20 11:21:43,258 INFO app.scrapers.chain: [54d653fc] Phase 0: Discovery
+2026-04-20 11:21:43,430 INFO httpx: HTTP Request: HEAD https://careers.deloitte.com "HTTP/1.1 302 Moved Temporarily"
+2026-04-20 11:21:43,502 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/deloitte-careers "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:21:43,503 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/deloitte "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:21:43,507 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/deloittecareers "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:21:43,507 INFO httpx: HTTP Request: HEAD https://deloitte.com/jobs "HTTP/1.0 302 Moved Temporarily"
+2026-04-20 11:21:43,527 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/deloittejobs "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:21:43,540 INFO httpx: HTTP Request: HEAD https://deloitte.com/careers "HTTP/1.0 302 Moved Temporarily"
+2026-04-20 11:21:43,561 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,567 INFO httpx: HTTP Request: HEAD https://deloitte.wd1.myworkdayjobs.com/Careers "HTTP/1.1 500 Internal Server Error"
+2026-04-20 11:21:43,571 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,584 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,611 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,627 INFO httpx: HTTP Request: HEAD https://www2.deloitte.com/us/en/careers/careers.html "HTTP/1.1 302 Moved Temporarily"
+2026-04-20 11:21:43,631 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/deloitte-jobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:43,648 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/deloitte "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:43,651 INFO httpx: HTTP Request: HEAD https://www.deloitte.com/jobs "HTTP/1.1 302 Moved Temporarily"
+2026-04-20 11:21:43,663 INFO httpx: HTTP Request: HEAD https://www.deloitte.com/careers "HTTP/1.1 302 Moved Temporarily"
+2026-04-20 11:21:43,671 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/deloittecareers "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:43,674 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/deloittejobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:43,679 INFO httpx: HTTP Request: HEAD https://www.deloitte.com/global/en/careers/job-search.html "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,686 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/deloitte "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:43,708 INFO httpx: HTTP Request: HEAD https://www.deloitte.com/global/en/services/tax/about/technology-roles-deloitte-tax.html "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,725 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:43,743 INFO httpx: HTTP Request: HEAD https://www.deloitte.com/us/en/careers/careers.html "HTTP/1.1 200 OK"
+2026-04-20 11:21:44,183 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/deloitte-jobs "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:21:44,211 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/deloittecareers "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:44,231 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/deloitte-jobs "HTTP/1.1 404 Not Found"
+INFO:     127.0.0.1:60064 - "GET /scrape/cacc6ae49252/status HTTP/1.1" 200 OK
+2026-04-20 11:21:45,353 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/deloittejobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:45,543 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/deloitte-careers "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:45,606 INFO httpx: HTTP Request: HEAD https://deloitte.wd5.myworkdayjobs.com/Careers "HTTP/1.1 500 Internal Server Error"
+2026-04-20 11:21:45,946 INFO httpx: HTTP Request: HEAD https://deloitte.wd3.myworkdayjobs.com/Careers "HTTP/1.1 500 Internal Server Error"
+2026-04-20 11:21:46,924 INFO httpx: HTTP Request: GET https://api.search.brave.com/res/v1/web/search?q=deloitte+careers+jobs&count=5 "HTTP/1.1 200 OK"
+2026-04-20 11:21:46,928 INFO app.scrapers.discovery: Discovery tier 3: found careers page for 'deloitte' at https://www.deloitte.com/us/en/careers/careers.html
+2026-04-20 11:21:46,928 INFO app.scrapers.chain: [54d653fc] Discovery result: domain=deloitte.com, ats=None, careers=https://www.deloitte.com/us/en/careers/careers.html
+2026-04-20 11:21:46,929 INFO app.scrapers.chain: [54d653fc] Phase 1: Parallel sweep
+2026-04-20 11:21:46,965 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:21:46,966 INFO app.scrapers.base: [54d653fc] ashby: 0 results for 'deloitte' (attempt 1)
+INFO:     127.0.0.1:60064 - "GET /scrape/cacc6ae49252/status HTTP/1.1" 200 OK
+2026-04-20 11:21:47,470 INFO httpx: HTTP Request: GET https://api.search.brave.com/res/v1/web/search?q=%22deloitte%22+jobs+site%3Adeloitte.com&count=10 "HTTP/1.1 200 OK"
+2026-04-20 11:21:47,473 INFO app.scrapers.base: [54d653fc] aggregator: 10 results for 'deloitte' (attempt 1)
+2026-04-20 11:21:48,270 INFO httpx: HTTP Request: GET https://api.lever.co/v0/postings/deloitte "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:48,271 INFO app.scrapers.lever: Lever returned 404 for 'deloitte'
+2026-04-20 11:21:48,271 INFO app.scrapers.base: [54d653fc] lever: 0 results for 'deloitte' (attempt 1)
+2026-04-20 11:21:48,490 INFO httpx: HTTP Request: GET https://boards-api.greenhouse.io/v1/boards/deloitte/jobs?content=true "HTTP/1.1 404 Not Found"
+2026-04-20 11:21:48,490 INFO app.scrapers.greenhouse: Greenhouse returned 404 for 'deloitte'
+2026-04-20 11:21:48,490 INFO app.scrapers.base: [54d653fc] greenhouse: 0 results for 'deloitte' (attempt 1)
+2026-04-20 11:21:48,491 INFO app.scrapers.chain: [54d653fc] Phase 1: 10 results (10 after dedup)
+2026-04-20 11:21:48,495 INFO app.cache: Cached 10 jobs for 'deloitte'
+INFO:     127.0.0.1:60064 - "GET /scrape/cacc6ae49252/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60074 - "POST /search HTTP/1.1" 200 OK
+2026-04-20 11:22:20,399 INFO app.scrapers.chain: [7b3130d2] Starting scrape for 'medtronic'
+2026-04-20 11:22:20,430 INFO app.scrapers.chain: [7b3130d2] Phase 0: Discovery
+2026-04-20 11:22:20,736 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/medtroniccareers "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:22:20,737 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/medtronicjobs "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:22:20,747 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/medtronic "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:22:20,753 INFO httpx: HTTP Request: HEAD https://medtronic.co/careers "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,755 INFO httpx: HTTP Request: HEAD https://medtronic.co/jobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,758 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/medtronic-careers "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:22:20,758 INFO httpx: HTTP Request: HEAD https://boards.greenhouse.io/medtronic-jobs "HTTP/1.1 301 Moved Permanently"
+2026-04-20 11:22:20,772 INFO httpx: HTTP Request: HEAD https://medtronic.com/jobs "HTTP/1.0 301 Moved Permanently"
+2026-04-20 11:22:20,774 INFO httpx: HTTP Request: HEAD https://medtronic.com/careers "HTTP/1.0 301 Moved Permanently"
+2026-04-20 11:22:20,783 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:22:20,784 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:22:20,790 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:22:20,793 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:22:20,822 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:22:20,843 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/medtronicjobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,923 INFO httpx: HTTP Request: HEAD https://medtronic.wd1.myworkdayjobs.com/Careers "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,952 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/medtronicjobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,953 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/medtronic "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,959 INFO httpx: HTTP Request: HEAD https://www.medtronic.com/careers "HTTP/1.1 403 Forbidden"
+2026-04-20 11:22:20,960 INFO httpx: HTTP Request: HEAD https://www.medtronic.com/jobs "HTTP/1.1 403 Forbidden"
+2026-04-20 11:22:20,962 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/medtroniccareers "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:20,984 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/medtronic-jobs "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:21,063 INFO httpx: HTTP Request: HEAD https://job-boards.greenhouse.io/medtronic-careers "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:21,326 INFO httpx: HTTP Request: HEAD https://medtronic.wd5.myworkdayjobs.com/Careers "HTTP/1.1 500 Internal Server Error"
+2026-04-20 11:22:21,758 INFO httpx: HTTP Request: HEAD https://medtronic.wd3.myworkdayjobs.com/Careers "HTTP/1.1 500 Internal Server Error"
+2026-04-20 11:22:22,040 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/medtroniccareers "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:22,082 INFO httpx: HTTP Request: HEAD https://jobs.lever.co/medtronic "HTTP/1.1 404 Not Found"
+INFO:     127.0.0.1:60074 - "GET /scrape/37f174cbe6e7/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60074 - "GET /scrape/37f174cbe6e7/status HTTP/1.1" 200 OK
+2026-04-20 11:22:24,544 INFO httpx: HTTP Request: GET https://api.search.brave.com/res/v1/web/search?q=medtronic+careers+jobs&count=5 "HTTP/1.1 200 OK"
+2026-04-20 11:22:24,545 INFO app.scrapers.discovery: Discovery tier 3: found careers page for 'medtronic' at https://www.medtronic.com/en-us/our-company/careers.html
+2026-04-20 11:22:24,545 INFO app.scrapers.chain: [7b3130d2] Discovery result: domain=medtronic.com, ats=None, careers=https://www.medtronic.com/en-us/our-company/careers.html
+2026-04-20 11:22:24,546 INFO app.scrapers.chain: [7b3130d2] Phase 1: Parallel sweep
+2026-04-20 11:22:24,700 INFO httpx: HTTP Request: GET https://boards-api.greenhouse.io/v1/boards/medtronic/jobs?content=true "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:24,701 INFO app.scrapers.greenhouse: Greenhouse returned 404 for 'medtronic'
+2026-04-20 11:22:24,701 INFO app.scrapers.base: [7b3130d2] greenhouse: 0 results for 'medtronic' (attempt 1)
+2026-04-20 11:22:24,705 INFO httpx: HTTP Request: POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams "HTTP/1.1 200 OK"
+2026-04-20 11:22:24,706 INFO app.scrapers.base: [7b3130d2] ashby: 0 results for 'medtronic' (attempt 1)
+2026-04-20 11:22:25,015 INFO httpx: HTTP Request: GET https://api.search.brave.com/res/v1/web/search?q=%22medtronic%22+jobs+site%3Amedtronic.com&count=10 "HTTP/1.1 200 OK"
+2026-04-20 11:22:25,016 INFO app.scrapers.base: [7b3130d2] aggregator: 10 results for 'medtronic' (attempt 1)
+2026-04-20 11:22:25,473 INFO httpx: HTTP Request: GET https://api.lever.co/v0/postings/medtronic "HTTP/1.1 404 Not Found"
+2026-04-20 11:22:25,474 INFO app.scrapers.lever: Lever returned 404 for 'medtronic'
+2026-04-20 11:22:25,475 INFO app.scrapers.base: [7b3130d2] lever: 0 results for 'medtronic' (attempt 1)
+2026-04-20 11:22:25,475 INFO app.scrapers.chain: [7b3130d2] Phase 1: 10 results (10 after dedup)
+2026-04-20 11:22:25,484 INFO app.cache: Cached 10 jobs for 'medtronic'
+INFO:     127.0.0.1:60074 - "GET /scrape/37f174cbe6e7/status HTTP/1.1" 200 OK
